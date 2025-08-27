@@ -3,15 +3,41 @@
 body { font-family: Arial, sans-serif; line-height: 1.6; background: #f4f4f4; color: #333; scroll-behavior: smooth; }
 
 /* Navbar */
-#navbar { position: fixed; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; background: #222; padding: 1rem 2rem; z-index: 100; }
+#navbar { position: fixed; top: 0; left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; background: #222; padding: 1rem 2rem; z-index: 1000; }
 #navbar .logo img { height: 40px; }
 #navbar ul { display: flex; list-style: none; gap: 1rem; align-items: center; }
 #navbar a { color: white; text-decoration: none; padding: 6px 12px; border-radius: 5px; transition: 0.3s; }
 #navbar a:hover { background: #0077ff; }
 #theme-toggle { background: #0077ff; color: white; border: none; border-radius: 50%; padding: 5px 10px; cursor: pointer; }
+.menu-toggle { display: none; color: white; font-size: 1.8rem; cursor: pointer; }
 
-/* Hero */
-.hero { height: 100vh; background: linear-gradient(to right, #0077ff, #00c6ff); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-top: 80px; }
+/* Hero — watermark instead of gradient */
+.hero {
+  height: 100vh;
+  /* removed gradient */
+  background-color: #0b1f3a; /* fallback color */
+  color: white;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Watermark logo layer */
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url("images/prinslootechLogo.png") no-repeat center;
+  background-size: min(70vw, 650px); /* scale logo responsively */
+  opacity: 0.16; /* faint watermark */
+  pointer-events: none; /* don't block clicks */
+  z-index: 0;
+}
+
+/* Keep hero content above the watermark */
+.hero * { position: relative; z-index: 1; }
+
 .profile-pic { width: 150px; height: 150px; border-radius: 50%; border: 3px solid white; object-fit: cover; margin-bottom: 20px; }
 .hero h1 { font-size: 2.5rem; }
 .hero span { color: yellow; }
@@ -21,7 +47,7 @@ body { font-family: Arial, sans-serif; line-height: 1.6; background: #f4f4f4; co
 .btn-alt { background: white; color: #0077ff; }
 
 /* Sections */
-section { padding: 80px 20px; max-width: 1100px; margin: auto; }
+section { padding: 80px 20px; max-width: 1100px; margin: auto; scroll-margin-top: 100px; }
 h2 { margin-bottom: 20px; font-size: 2rem; text-align: center; }
 
 /* About */
@@ -52,3 +78,48 @@ body.dark-mode nav { background: #1e1e1e; }
 body.dark-mode section,
 body.dark-mode .project-card,
 body.dark-mode .skill-card { background: #1e1e1e; color: #eee; }
+
+/* Responsive Navbar — slide-in animation */
+@media (max-width: 768px) {
+  #navbar ul {
+    flex-direction: column;
+    background: #222;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 220px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 1rem;
+    border-radius: 12px 0 0 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    z-index: 1001;
+
+    /* animation states */
+    transform: translateX(110%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  #navbar ul.active {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* Optional: if testing locally with an absolute Windows path, you can swap the url below.
+   Note: browsers won’t use C:\ paths when deployed; keep the relative path above for production. */
+/*
+.hero::before {
+  background: url("C:/Users/Austi/Portfolio/images/prinslootechLogo.png") no-repeat center;
+  background-size: min(70vw, 650px);
+  opacity: 0.12;
+}
+*/
