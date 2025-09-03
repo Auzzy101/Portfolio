@@ -37,11 +37,47 @@ h2 { margin-bottom: 20px; font-size: 2rem; text-align: center; }
 /* Projects Grid */
 .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
 .project-card { perspective: 1000px; }
-.card-inner { transform-style: preserve-3d; transition: transform 0.3s ease; cursor: pointer; position: relative; }
+.card-inner { transform-style: preserve-3d; transition: transform 0.3s ease; cursor: pointer; position: relative; height: 100%; }
 .card-front, .card-back { backface-visibility: hidden; border-radius: 10px; overflow: hidden; }
-.card-front { background: white; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-.card-front img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
-.card-back { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #0077ff; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; transform: rotateY(180deg); padding: 20px; text-align: center; border-radius: 10px; }
+
+/* Project Card Front */
+.card-front { 
+  background: white; 
+  padding: 20px; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: flex-start; 
+  min-height: 420px; /* keeps cards balanced */
+}
+.card-front img { 
+  width: 100%; 
+  height: auto;            /* natural scaling */
+  max-height: 350px;       /* prevent very tall flyers */
+  object-fit: contain;     /* no cropping */
+  border-radius: 8px; 
+  margin-bottom: 10px; 
+}
+
+/* Project Card Back */
+.card-back { 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  background: #0077ff; 
+  color: white; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+  transform: rotateY(180deg); 
+  padding: 20px; 
+  text-align: center; 
+  border-radius: 10px; 
+}
 
 /* Flip on hover */
 .project-card:hover .card-inner { transform: rotateY(180deg); }
@@ -66,7 +102,10 @@ footer { text-align: center; padding: 20px; background: #222; color: white; marg
 /* Dark Mode */
 body.dark-mode { background: #121212; color: #eee; }
 body.dark-mode nav { background: #1e1e1e; }
-body.dark-mode section, body.dark-mode .project-card, body.dark-mode .skill-card, body.dark-mode .card-front { background: #1e1e1e; color: #eee; }
+body.dark-mode section, 
+body.dark-mode .project-card, 
+body.dark-mode .skill-card, 
+body.dark-mode .card-front { background: #1e1e1e; color: #eee; }
 body.dark-mode .card-back { background: #1a73e8; }
 
 /* Responsive Navbar */
