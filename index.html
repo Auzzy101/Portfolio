@@ -29,7 +29,7 @@
   <section id="hero" class="hero">
     <img src="images/profilepic.png" alt="Austin Prinsloo" class="profile-pic">
     <h1>Hi, I'm <span>Austin Prinsloo</span></h1>
-    <p>Front-End Developer | Ethical Hacker | Lifelong Learner</p>
+    <p>Front-End Developer | Pentester | Lifelong Learner | Jack Of All Trades</p>
     <div class="cta-buttons">
       <a href="#projects" class="btn">View Projects</a>
       <a href="#resume" class="btn btn-alt">View Resume</a>
@@ -45,61 +45,144 @@
       Seeking entry-level opportunities in IT support, cybersecurity, or junior developer roles.
     </p>
     <div class="skills-grid">
-      <div class="skill-card">HTML5</div>
-      <div class="skill-card">CSS3</div>
-      <div class="skill-card">JavaScript</div>
-      <div class="skill-card">Python</div>
-      <div class="skill-card">Flask</div>
-      <div class="skill-card">Git & GitHub</div>
-      <div class="skill-card">Kali Linux</div>
-      <div class="skill-card">PowerShell</div>
-      <div class="skill-card">Web Design</div>
-      <div class="skill-card">Technical Support</div>
-      <div class="skill-card">Networking Basics</div>
-      <div class="skill-card">Cybersecurity Fundamentals</div>
-      <div class="skill-card">Problem Solving</div>
-      <div class="skill-card">Team Collaboration</div>
+      <div class="skill-card"><div class="skill-card-inner">HTML5</div></div>
+      <div class="skill-card"><div class="skill-card-inner">CSS3</div></div>
+      <div class="skill-card"><div class="skill-card-inner">JavaScript</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Python</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Flask</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Git & GitHub</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Kali Linux</div></div>
+      <div class="skill-card"><div class="skill-card-inner">PowerShell</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Web Design</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Technical Support</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Networking Basics</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Cybersecurity Fundamentals</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Problem Solving</div></div>
+      <div class="skill-card"><div class="skill-card-inner">Team Collaboration</div></div>
     </div>
   </section>
 
   <!-- Projects Section -->
   <section id="projects">
     <h2>Projects</h2>
+
+    <!-- Filter Buttons -->
+    <div class="project-filters">
+      <button data-type="all" class="active">All</button>
+      <button data-type="web">Websites</button>
+      <button data-type="tools">Tools</button>
+      <button data-type="ads">Ad Designs</button>
+    </div>
+
     <div class="projects-grid">
 
-      <div class="project-card">
-        <img src="images/A&Jpic.png" alt="A&J Marketing" />
-        <h3>A&J Marketing Website</h3>
-        <p>Website design project showcasing A&J Marketing's brand and services.</p>
-        <a href="https://github.com/Auzzy101/A-J-Marketing" target="_blank">🔗 GitHub</a>
+      <!-- Web Projects -->
+      <div class="project-card web">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/A&Jpic.png" alt="A&J Marketing" />
+            <h3>A&J Marketing Website</h3>
+          </div>
+          <div class="card-back">
+            <p>Technologies: HTML, CSS, JS</p>
+            <p>Includes ad designs & responsive layout</p>
+            <a href="https://auzzy101.github.io/A-J-Marketing/" target="_blank">GitHub</a>
+          </div>
+        </div>
       </div>
 
-      <div class="project-card">
-        <img src="images/BSMpic.png" alt="Bay Snoekman Site" />
-        <h3>Bay Snoekman Site</h3>
-        <p>Website design and development for Bay Snoekman business project.</p>
-        <a href="https://github.com/Auzzy101/BaySnoekMan-Site2" target="_blank">🔗 GitHub</a>
+      <div class="project-card web">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/BSMpic.png" alt="Bay Snoekman Site" />
+            <h3>Bay Snoekman Site</h3>
+          </div>
+          <div class="card-back">
+            <p>Technologies: HTML, CSS, JS</p>
+            <p>Website & branding project</p>
+            <a href= "https://auzzy101.github.io/BaySnoekMan-Site2/" target="_blank">GitHub</a>
+          </div>
+        </div>
       </div>
 
-      <div class="project-card">
-        <img src="images/PrinslooOsintTool screenshot.png" alt="Prinsloo OSINT Tool" />
-        <h3>Prinsloo OSINT Tool</h3>
-        <p>Open-source intelligence gathering toolkit for pentesting and research.</p>
-        <a href="https://github.com/Auzzy101/Prinsloo_osint_tool" target="_blank">🔗 GitHub</a>
+      <!-- Tools Projects -->
+      <div class="project-card tools">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/PrinslooOsintTool screenshot.png" alt="Prinsloo OSINT Tool" />
+            <h3>Prinsloo OSINT Tool</h3>
+          </div>
+          <div class="card-back">
+            <p>Python-based open-source intelligence toolkit</p>
+            <a href="https://github.com/Auzzy101/Prinsloo_osint_tool" target="_blank">GitHub</a>
+          </div>
+        </div>
       </div>
 
-      <div class="project-card">
-        <img src="images/SystemUtilityToolKit Screenshot.png" alt="System Utility Toolkit" />
-        <h3>System Utility Toolkit</h3>
-        <p>A PowerShell-based toolkit for system maintenance, automation, and diagnostics</p>
-        <a href="https://github.com/Auzzy101/SystemUtilityToolkit" target="_blank">🔗 GitHub</a>
+      <div class="project-card tools">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/SystemUtilityToolKit Screenshot.png" alt="System Utility Toolkit" />
+            <h3>System Utility Toolkit</h3>
+          </div>
+          <div class="card-back">
+            <p>PowerShell toolkit for system maintenance & automation</p>
+            <a href="https://github.com/Auzzy101/SystemUtilityToolkit" target="_blank">GitHub</a>
+          </div>
+        </div>
       </div>
 
-      <div class="project-card">
-        <img src="images/Pentest Screenshot.png" alt="Pentest Projects" />
-        <h3>Pentest Projects</h3>
-        <p>Collection of various penetration testing and ethical hacking projects.</p>
-        <a href="https://github.com/Auzzy101/pentest-projects" target="_blank">🔗 GitHub</a>
+      <div class="project-card tools">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/Pentest Screenshot.png" alt="Pentest Projects" />
+            <h3>Pentest Projects</h3>
+          </div>
+          <div class="card-back">
+            <p>Collection of ethical hacking & pentest projects</p>
+            <a href="https://github.com/Auzzy101/pentest-projects" target="_blank">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ad Design Projects -->
+      <div class="project-card ads">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/A&J Business Flyer.png" alt="A&J Business Flyer" />
+            <h3>A&J Business Flyer</h3>
+          </div>
+          <div class="card-back">
+            <p>Custom flyer design for A&J Marketing</p>
+            <p>Tools: Photoshop/Illustrator/Canva</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card ads">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/Special Menu Seafood 1.2.png" alt="Special Menu Seafood 1.2" />
+            <h3>Special Menu Seafood Flyer</h3>
+          </div>
+          <div class="card-back">
+            <p>Promotional menu design for restaurant</p>
+            <p>Tools: Photoshop/Illustrator/Canva</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card ads">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="images/White and Black Modern Tattoo Studio Flyer.png" alt="Tattoo Studio Flyer" />
+            <h3>Modern Tattoo Studio Flyer</h3>
+          </div>
+          <div class="card-back">
+            <p>Flyer design for tattoo studio</p>
+            <p>Tools: Photoshop/Illustrator/Canva</p>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -109,9 +192,9 @@
   <section id="resume">
     <h2>My Resume</h2>
     <div class="resume-container">
-      <iframe src="resume/Austin_Prinsloo_Resume.pdf.pdf" frameborder="0"></iframe>
+      <iframe src="resume/Austin_Prinsloo_Resume.pdf (2).pdf" frameborder="0"></iframe>
     </div>
-    <a href="resume/Austin_Prinsloo_Resume.pdf.pdf" download class="btn">⬇ Download Resume</a>
+    <a href="resume/Austin_Prinsloo_Resume.pdf (2).pdf" download class="btn">⬇ Download Resume</a>
   </section>
 
   <!-- Contact Section -->
